@@ -1,0 +1,47 @@
+<div class="widget-container" [ngClass]="position()">
+
+  <!-- Ventana de Chat -->
+  <div class="chat-window" [class.open]="isOpen()">
+    <div class="chat-header" [style.background-color]="primaryColor()">
+      <div class="header-info">
+        <h3>{{ windowTitle() }}</h3>
+<!--        aca puede ir un subtitulo en el span-->
+        <span></span>
+      </div>
+      <button class="close-btn" (click)="toggleChat()">✕</button>
+    </div>
+
+    <div class="chat-body">
+      <p class="placeholder-msg">{{ placeholderMessage() }}</p>
+      <!-- Aquí irán los mensajes y los componentes reactivos del chat -->
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" placeholder="Escribe un mensaje..." />
+      <button class="send-btn" [style.background-color]="primaryColor()">
+        ➤
+      </button>
+    </div>
+  </div>
+
+  <!-- Botón Flotante (Burbuja) -->
+  <button
+    class="launcher-btn"
+    [style.background-color]="primaryColor()"
+    (click)="toggleChat()"
+    aria-label="Abrir chat"
+  >
+    @if (isOpen()){
+      <span>✕</span>
+    } @else {
+      <span class="icon">
+        <svg>
+          <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/>
+        </svg>
+      </span>
+    }
+
+
+  </button>
+
+</div>

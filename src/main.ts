@@ -1,11 +1,14 @@
 import { createApplication } from '@angular/platform-browser';
+import { provideHttpClient } from '@angular/common/http';
 import { createCustomElement } from '@angular/elements';
 import { ChatWidget } from './app/components/chat-widget/chat-widget';
+import { provideZonelessChangeDetection } from '@angular/core';
 
 (async () => {
   const app = await createApplication({
     providers: [
-      // mas adelante, aca van los servicios http y websocket
+      provideHttpClient(),
+      provideZonelessChangeDetection()
     ]
   });
 

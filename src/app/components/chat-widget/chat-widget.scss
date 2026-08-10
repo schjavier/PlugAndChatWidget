@@ -1,8 +1,8 @@
 :host{
-
   --secondary-color: color-mix(in srgb, var(--primary-color), white 50%);
   --text-on-secondary: color-mix(in srgb, var(--secondary-color) 15%, black);
   --tertiary-color: color-mix(in srgb, var(--primary-color), black 15%);
+  --text-on-tertiary: color-mix(in srgb, var(--tertiary-color) 15%, white);
 }
 
 .widget-container {
@@ -94,6 +94,15 @@
         font-size: 12px;
         opacity: 0.85;
       }
+
+      .red{
+        color:#dd3122
+      }
+
+      .green{
+        color: #31da28;
+      }
+
     }
 
     .close-btn {
@@ -102,6 +111,12 @@
       color: #ffffff;
       font-size: 18px;
       cursor: pointer;
+
+    &:hover {
+      background-color: var(--text-on-tertiary);
+      color: var(--tertiary-color);
+      border-radius: 50%;
+      }
     }
   }
 
@@ -118,9 +133,30 @@
       padding: 10px 14px;
       border-radius: 12px;
       max-width: 80%;
+      margin-left: 35px;
     }
 
-    // todo: aca vamos a ver como hacer par que cuando los mensajes los envie un agente tengan el secondary color, y cuando los envia el guest tenga otro
+    .guest-msg {
+      margin-top: 0;
+      font-size: 14px;
+      color: var(--text-on-tertiary);
+      background: var(--tertiary-color);
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 80%;
+    }
+
+    .guest-date{
+      font-size: 8px;
+      text-align: start;
+      margin-bottom:0;
+      margin-left: 10px;
+    }
+
+    .placeholder-date{
+      font-size: 8px;
+      text-align: end;
+    }
   }
 
   .chat-footer {

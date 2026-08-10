@@ -1,36 +1,44 @@
 <div class="widget-container" [ngClass]="position()">
-
-  <!-- Ventana de Chat -->
   <div class="chat-window" [class.open]="isOpen()">
     <div class="chat-header" [style.background-color]="primaryColor()">
       <div class="header-info">
         <h3>{{ windowTitle() }}</h3>
-<!--        aca puede ir un subtitulo en el span-->
-        <span></span>
+        @if (isConnected()){
+          <span class="green">●</span><span> Conectado</span>
+        } @else {
+          <span class="red">●</span><span> Desconectado</span>
+        }
       </div>
       <button class="close-btn" (click)="toggleChat()">✕</button>
     </div>
 
-    <div class="chat-body">
+    <div class="chat-body" #chatBody>
       <p class="placeholder-msg">{{ placeholderMessage() }}</p>
-      <!-- Aquí irán los mensajes y los componentes reactivos del chat -->
+      @for (msg of messages(); track $index){
+        @if(msg.senderType === 'GUEST'){
+          <p class="guest-date">{{msg.sendDate | date:'dd-MM-yy - HH:mm'}}</p>
+          <p class="guest-msg"> {{ msg.content }} </p>
+        } @else {
+          <p class="placeholder-date">{{msg.sendDate | date:'dd-MM-yy - HH:mm'}}</p>
+          <p class="placeholder-msg"> {{ msg.content }} </p>
+        }
+      }
     </div>
 
     <div class="chat-footer">
-      <input type="text" placeholder="Escribe un mensaje..." />
-      <button class="send-btn" [style.background-color]="primaryColor()">
+      <input type="text" placeholder="Escribe un mensaje..." #msgInput (keyup.enter)="sendMessage(msgInput)"  />
+      <button class="send-btn" [style.background-color]="primaryColor()" (click)="sendMessage(msgInput)">
         ➤
       </button>
     </div>
   </div>
 
-  <!-- Botón Flotante (Burbuja) -->
   <button
     class="launcher-btn"
     [style.background-color]="primaryColor()"
     (click)="toggleChat()"
-    aria-label="Abrir chat"
-  >
+    aria-label="Abrir chat">
+
     @if (isOpen()){
       <span>✕</span>
     } @else {
@@ -40,8 +48,6 @@
         </svg>
       </span>
     }
-
-
   </button>
 
 </div>
